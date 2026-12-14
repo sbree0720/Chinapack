@@ -340,7 +340,7 @@ footer{background:var(--dark);padding:48px 24px 36px}
 <body>
 
 <!-- TTS 토스트 -->
-<div class="tts-toast" id="ttsToast">이 기기에서는 음성 재생이 지원되지 않습니다</div>
+<div class="tts-toast" id="ttsToast"></div>
 
 <!-- NAV -->
 <nav>
@@ -407,7 +407,7 @@ footer{background:var(--dark);padding:48px 24px 36px}
           <div class="app-name">가오더 지도 Amap</div>
           <span class="app-tag tag-map">지도</span>
           <p class="app-desc">구글 지도 대신 사용하는 중국 1위 내비게이션. 대중교통·도보·자동차 경로가 정확합니다.</p>
-          <div class="app-why"><strong>🔑 왜 필요한가요?</strong>구글 지도는 중국에서 정상 작동하지 않습니다. 가오더는 현지 데이터가 가장 정확합니다.</div>
+          <div class="app-why"><strong>🔑 왜 필요한가요?</strong>구글 지도는 중국에서 위치가 어긋납니다. 가오더는 현지 데이터가 가장 정확하며, 설정(设置)→다국어(多语言)에서 <strong>English(영문 모드)</strong>를 공식 지원합니다.</div>
           <button class="app-dl-btn" onclick="openModal('가오더 지도 Amap','amap')">⬇ 다운로드</button>
         </div>
       </div>
@@ -444,7 +444,10 @@ footer{background:var(--dark);padding:48px 24px 36px}
           <span class="app-tag tag-travel">여행</span>
           <p class="app-desc">중국 내 호텔·고속철·항공 예약 전문 앱. 한국어 지원으로 외국인도 쉽게 이용합니다.</p>
           <div class="app-why"><strong>🔑 왜 필요한가요?</strong>중국 고속철 예약, 현지 호텔 예약이 한 앱에서 가능하고 한국어로 되어 있습니다.</div>
-          <button class="app-dl-btn" onclick="openModal('트립닷컴 Trip.com','trip')">⬇ 다운로드</button>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <a class="app-dl-btn" href="https://3ha.in/r/510123" target="_blank" rel="noopener noreferrer" style="background:var(--blue);text-decoration:none;flex:1">🏨 호텔·기차표 예약</a>
+            <button class="app-dl-btn" onclick="openModal('트립닷컴 Trip.com','trip')" style="flex:1">⬇ 앱 다운로드</button>
+          </div>
         </div>
       </div>
       <div class="app-card reveal">
@@ -508,9 +511,13 @@ footer{background:var(--dark);padding:48px 24px 36px}
         <div class="warn-icon">🚫</div>
         <h3>VPN은 중국에서 다운로드 불가</h3>
         <p>중국 앱스토어에는 VPN 앱이 없습니다. 반드시 한국에서 설치 후 출국하세요. 현지에서 설치 시도는 시간 낭비입니다.</p>
-        <a class="warn-cta" href="#" target="_blank" rel="noopener noreferrer">VPN 알아보기 <span class="warn-cta-arrow">→</span></a>
+        <a class="warn-cta" href="https://3ha.in/r/510123" target="_blank" rel="noopener noreferrer">VPN 알아보기 <span class="warn-cta-arrow">→</span></a>
       </div>
-      <div class="warn-card accent"><div class="warn-icon">💳</div><h3>알리페이 카드 등록은 한국에서</h3><p>알리페이 외국인 카드 연결 시 본인 인증 SMS가 한국 번호로 옵니다. 중국 입국 전 카드 등록을 완료하세요.</p></div>
+      <div class="warn-card accent">
+        <div class="warn-icon">💳</div>
+        <h3>알리페이 카드 등록은 한국에서</h3>
+        <p>알리페이 외국인 카드 연결 시 본인 인증 SMS가 한국 번호로 옵니다. 1회 200위안 미만 결제는 수수료 무료이며, <strong>트래블로그·트래블월렛</strong> 연결 시 환전 수수료도 0원입니다.</p>
+      </div>
       <div class="warn-card">
         <div class="warn-icon">📶</div>
         <h3>eSIM은 출발 전날 개통 권장</h3>
@@ -541,9 +548,9 @@ footer{background:var(--dark);padding:48px 24px 36px}
       <div>
         <p class="check-group-label">📄 기본 서류</p>
         <div class="check-items">
-          <div class="check-item" onclick="toggleCheck(this)" style="border-color:#D0C8FF;background:linear-gradient(135deg,#FAF9FF,#F5F3FF)"><div class="check-circle"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3 3 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>🆕 중국 전자입국신고서 작성 완료</strong><span>입국 전 온라인 작성 필수 — 공식 사이트: nia.gov.cn / 세관 신고 포함</span></div><span class="check-badge" style="background:#F3F0FF;color:#6741D9;flex-shrink:0">신규</span></div>
+          <div class="check-item" onclick="toggleCheck(this)" style="border-color:#D0C8FF;background:linear-gradient(135deg,#FAF9FF,#F5F3FF)"><div class="check-circle"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3 3 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>🆕 중국 전자입국신고서 작성 완료 (수수료 0원)</strong><span>출국 전 알리페이/위챗 '移民局12367' 검색 후 무료 작성 (공항 현장 종이 작성도 가능)</span></div><span class="check-badge" style="background:#F3F0FF;color:#6741D9;flex-shrink:0">무료</span></div>
           <div class="check-item" onclick="toggleCheck(this)"><div class="check-circle"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3 3 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>여권 유효기간 확인</strong><span>잔여 기간 6개월 이상 남아있어야 합니다</span></div><span class="check-badge cb-must">필수</span></div>
-          <div class="check-item" onclick="toggleCheck(this)"><div class="check-circle"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3 3 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>중국 비자 또는 무비자 조건 확인</strong><span>2026년 기준 한국인 무비자 가능 (최대 30일)</span></div><span class="check-badge cb-must">필수</span></div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-circle"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3 3 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>중국 무비자 조건 확인</strong><span>한국 일반여권 30일 무비자 가능 (2028년 12월 31일까지 공식 연장)</span></div><span class="check-badge cb-must">필수</span></div>
           <div class="check-item" onclick="toggleCheck(this)"><div class="check-circle"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5l3 3 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="check-text"><strong>항공권·호텔 예약 확인서 저장</strong><span>입국 시 제출 요구될 수 있음</span></div><span class="check-badge cb-must">필수</span></div>
         </div>
       </div>
@@ -650,11 +657,11 @@ footer{background:var(--dark);padding:48px 24px 36px}
     <div class="footer-grid">
       <div class="footer-col">
         <h4>주요 가이드</h4>
-        <a href="#">출국 전 체크리스트</a>
-        <a href="#">필수앱 TOP10</a>
-        <a href="#">알리페이 등록 방법</a>
-        <a href="#">VPN 가이드</a>
-        <a href="#">eSIM 추천</a>
+        <a href="#checklist">출국 전 체크리스트</a>
+        <a href="#apps">필수앱 TOP10</a>
+        <a href="#warning">알리페이 등록 방법</a>
+        <a href="#warning">VPN 가이드</a>
+        <a href="https://3ha.in/r/510123" target="_blank" rel="noopener noreferrer">eSIM 추천</a>
       </div>
       <div class="footer-col">
         <h4>지역별 안내 (업데이트 예정)</h4>
@@ -673,8 +680,8 @@ footer{background:var(--dark);padding:48px 24px 36px}
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 차이나팩. 정보 오류 신고 환영합니다.</p>
-      <p class="footer-update">최근 업데이트: 2026년 6월</p>
+      <p>© 2026 차이나팩. 일부 추천 링크를 통한 구매·예약 시 수수료를 제공받을 수 있습니다.</p>
+      <p class="footer-update">최근 업데이트: 2026년 12월 최신 개정판</p>
     </div>
   </div>
 </footer>
