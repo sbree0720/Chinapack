@@ -66,6 +66,12 @@ nav{
 .nav-btn{background:var(--blue);color:#fff;border:none;border-radius:100px;padding:9px 18px;font-size:0.875rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s;white-space:nowrap}
 .nav-btn:hover{background:var(--blue-dark)}
 .nav-mob{display:none;font-size:1.375rem;background:none;border:none;cursor:pointer;color:var(--dark);padding:4px;line-height:1}
+.mob-menu{display:none;position:fixed;top:60px;left:0;right:0;z-index:99;background:#fff;border-bottom:1px solid var(--g5);box-shadow:0 8px 24px rgba(0,0,0,.08);padding:8px 16px 14px}
+.mob-menu.open{display:block}
+.mob-menu a{display:block;font-size:0.9375rem;font-weight:600;color:var(--g2);text-decoration:none;padding:12px 8px;border-radius:10px}
+.mob-menu a:active{background:var(--g6)}
+.mob-menu a.mob-guide{color:var(--blue);font-weight:700;border-top:1px solid var(--g5);margin-top:4px;padding-top:14px;border-radius:0 0 10px 10px}
+@media(min-width:641px){.mob-menu{display:none!important}}
 
 /* ── HERO ── */
 .hero{padding:72px 24px 64px;background:linear-gradient(160deg,#f0f5ff 0%,#fff 60%);text-align:center}
@@ -294,6 +300,15 @@ nav{
 }
 .tts-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ── GUIDE BANNER ── */
+.guide-banner{margin-top:36px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,var(--blue-light),#fff);border:1.5px solid rgba(0,100,255,.22);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.guide-banner-icon{font-size:2rem;line-height:1;flex-shrink:0}
+.guide-banner-body{flex:1;min-width:220px}
+.guide-banner-body h3{font-size:1.0625rem;font-weight:900;color:var(--dark);letter-spacing:-0.3px;margin-bottom:4px}
+.guide-banner-body p{font-size:0.875rem;color:var(--g2);line-height:1.6}
+.guide-banner-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--blue);color:#fff;border-radius:14px;padding:13px 22px;font-size:0.9375rem;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 4px 20px rgba(0,100,255,.24);transition:background .15s,transform .14s;touch-action:manipulation}
+.guide-banner-btn:hover{background:var(--blue-dark);transform:translateY(-2px)}
+
 /* ── FOOTER ── */
 footer{background:var(--dark);padding:48px 24px 36px}
 .footer-inner{max-width:780px;margin:0 auto}
@@ -321,6 +336,7 @@ footer{background:var(--dark);padding:48px 24px 36px}
   .app-icon-wrap img{width:52px;height:52px}
   .phrase-panel.active{grid-template-columns:1fr}
   .phrase-play{padding:16px 0;font-size:1rem}
+  .guide-banner{padding:20px}
 }
 @media(max-width:640px){
   .nav-links{display:none}
@@ -329,6 +345,7 @@ footer{background:var(--dark);padding:48px 24px 36px}
   .btn-primary,.btn-outline{justify-content:center;padding:16px 24px}
   .footer-grid{grid-template-columns:1fr 1fr}
   .phrase-tab{padding:10px 16px;font-size:0.875rem}
+  .guide-banner-btn{width:100%}
 }
 @media(max-width:400px){
   .footer-grid{grid-template-columns:1fr}
@@ -350,10 +367,18 @@ footer{background:var(--dark);padding:48px 24px 36px}
     <a href="#warning">준비 안내</a>
     <a href="#checklist">체크리스트</a>
     <a href="#phrases">기초회화</a>
+    <a href="https://dotorihappylife.blogspot.com/" target="_blank" rel="noopener">여행 가이드 ↗</a>
   </div>
   <button class="nav-btn" onclick="scrollToId('checklist')">출국 전 체크하기</button>
-  <button class="nav-mob" aria-label="메뉴">☰</button>
+  <button class="nav-mob" aria-label="메뉴" aria-expanded="false">☰</button>
 </nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#apps">필수앱</a>
+  <a href="#warning">준비 안내</a>
+  <a href="#checklist">체크리스트</a>
+  <a href="#phrases">기초회화</a>
+  <a class="mob-guide" href="https://dotorihappylife.blogspot.com/" target="_blank" rel="noopener">📖 여행 가이드 ↗</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -578,6 +603,16 @@ footer{background:var(--dark);padding:48px 24px 36px}
         </div>
       </div>
     </div>
+
+    <!-- 상세 가이드 배너 -->
+    <div class="guide-banner reveal">
+      <div class="guide-banner-icon">📖</div>
+      <div class="guide-banner-body">
+        <h3>중국여행, 더 깊이 준비하려면</h3>
+        <p>무비자·알리페이·고속철·도시별 코스·호텔·준비물 최신 글</p>
+      </div>
+      <a class="guide-banner-btn" href="https://dotorihappylife.blogspot.com/" target="_blank" rel="noopener">📖 중국여행 상세 가이드 보기</a>
+    </div>
   </div>
 </section>
 
@@ -658,6 +693,7 @@ footer{background:var(--dark);padding:48px 24px 36px}
     <div class="footer-grid">
       <div class="footer-col">
         <h4>주요 가이드</h4>
+        <a href="https://dotorihappylife.blogspot.com/" target="_blank" rel="noopener noreferrer">차이나팩 블로그 (중국여행 가이드)</a>
         <a href="#checklist">출국 전 체크리스트</a>
         <a href="#apps">필수앱 TOP10</a>
         <a href="#warning">알리페이 등록 방법</a>
@@ -873,6 +909,26 @@ var ro = new IntersectionObserver(function(entries) {
   });
 }, { threshold: 0.07 });
 document.querySelectorAll('.reveal').forEach(function(el){ ro.observe(el); });
+
+/* ════════════════════════════════
+   MOBILE MENU
+════════════════════════════════ */
+var navMob = document.querySelector('.nav-mob');
+var mobMenu = document.getElementById('mobMenu');
+function setMobMenu(open) {
+  mobMenu.classList.toggle('open', open);
+  navMob.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+navMob.addEventListener('click', function(e) {
+  e.stopPropagation();
+  setMobMenu(!mobMenu.classList.contains('open'));
+});
+mobMenu.querySelectorAll('a').forEach(function(a) {
+  a.addEventListener('click', function() { setMobMenu(false); });
+});
+document.addEventListener('click', function(e) {
+  if (mobMenu.classList.contains('open') && !mobMenu.contains(e.target)) setMobMenu(false);
+});
 
 /* ════════════════════════════════
    SMOOTH SCROLL
